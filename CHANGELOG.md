@@ -15,6 +15,11 @@ Nothing to do: pull the new image and restart.
 - On Android the phone **rings on brew day while it is locked**, when an addition is due or a timer runs out.
 - The apps also open servers of version 1.1 and older, without the alarms.
 
+### Batches
+
+- The batch list shows **All** batches at first, not only the active ones.
+- It is sorted by brew date, most recent first. Batches without a brew date are at the top.
+
 ## 1.1.0 (2026-11-27)
 
 ### Updating
