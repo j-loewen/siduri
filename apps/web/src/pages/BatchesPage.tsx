@@ -12,17 +12,17 @@ import { PageHeader } from '../components/recipe-ui';
 import { RecipeThumb } from '../components/RecipeImage';
 import { useFormat } from '../units';
 
-type Filter = 'active' | 'planned' | 'done' | 'all';
+type Filter = 'all' | 'active' | 'planned' | 'done';
 const FILTERS: Record<Filter, BatchStatus[] | undefined> = {
+  all: undefined,
   active: ACTIVE_STATUSES,
   planned: ['planned'],
   done: ['packaged', 'completed'],
-  all: undefined,
 };
 
 export function BatchesPage() {
   const { t } = useTranslation();
-  const [filter, setFilter] = useState<Filter>('active');
+  const [filter, setFilter] = useState<Filter>('all');
   const batches = useBatches(FILTERS[filter]);
   const [creating, setCreating] = useState(false);
 
@@ -40,7 +40,7 @@ export function BatchesPage() {
       <SegmentedControl
         value={filter}
         onChange={(v) => setFilter(v as Filter)}
-        data={(['active', 'planned', 'done', 'all'] as const).map((f) => ({ value: f, label: t(`batches.filters.${f}`) }))}
+        data={(Object.keys(FILTERS) as Filter[]).map((f) => ({ value: f, label: t(`batches.filters.${f}`) }))}
         mb="md"
       />
       {batches.isPending ? (
