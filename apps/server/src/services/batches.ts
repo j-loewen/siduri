@@ -74,7 +74,8 @@ export function listBatches(db: Db, statuses?: BatchStatus[]): BatchSummaryDto[]
     .select()
     .from(batches)
     .where(statuses?.length ? inArray(batches.status, statuses) : undefined)
-    .orderBy(desc(batches.number))
+    // Most recent first: undated batches (not scheduled yet) on top, then by brew date, then newest number.
+    .orderBy(sql`${batches.brewDate} IS NULL DESC`, desc(batches.brewDate), desc(batches.number))
     .all();
   return rows.map((row) => {
     const doc = recipeDocSchema.parse(row.doc);
