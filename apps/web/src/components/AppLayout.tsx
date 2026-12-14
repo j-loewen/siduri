@@ -20,6 +20,7 @@ import {
 } from '@tabler/icons-react';
 import { useTranslation } from 'react-i18next';
 import { useLogout, useMe } from '../auth';
+import { changeServer, shell } from '../lib/shell';
 import { useLiveUpdates, type LiveStatus } from '../live';
 import { InstallMenuItem } from './InstallApp';
 import { BreweryBrand } from './Logo';
@@ -88,6 +89,11 @@ export function AppLayout() {
           <Button variant="light" loading={isFetching} onClick={() => void refetch()}>
             {t('common.tryAgain')}
           </Button>
+          {shell && (
+            <Button variant="subtle" onClick={changeServer}>
+              {t('layout.changeServer')}
+            </Button>
+          )}
         </Stack>
       </Center>
     );

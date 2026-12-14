@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The glass from apps/web/public/favicon.svg, centred on the canvas of an adaptive icon. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group android:translateX="20.2" android:translateY="20.4">
+        <path android:fillColor="#FFD67A" android:pathData="M18,22h24l-2.4,30a4,4 0,0 1,-4 3.7H24.4a4,4 0,0 1,-4 -3.7z" />
+        <path android:fillColor="#F6A800" android:pathData="M20.2,32h19.6l-1.6,20a2.5,2.5 0,0 1,-2.5 2.3H24.3a2.5,2.5 0,0 1,-2.5 -2.3z" />
+        <path android:strokeColor="#FFF4DC" android:strokeWidth="3.5" android:pathData="M42,27h4a5,5 0,0 1,5 5v6a5,5 0,0 1,-5 5h-5" />
+        <path android:fillColor="#FFFAF0" android:pathData="M16.5,22a6,6 0,0 1,5.7 -7.8,7.5 7.5,0 0,1 13.5,-1 6,6 0,0 1,8 6.3,4.6 4.6,0 0,1 -0.7,2.5z" />
+    </group>
+</vector>

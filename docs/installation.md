@@ -5,7 +5,7 @@ Siduri runs as a single Docker container. All data lives in one SQLite file in a
 ## Requirements
 
 - Docker with the Compose plugin (`docker compose`)
-- For installing the app on phones, for the screen to stay on during brew day, and for RAPT pushing to your server: a domain with HTTPS (see [Reverse proxy and HTTPS](reverse-proxy.md)). On your home network, plain HTTP works for everything else.
+- For RAPT pushing to your server, and for installing Siduri from the browser or keeping the screen on there: a domain with HTTPS (see [Reverse proxy and HTTPS](reverse-proxy.md)). On your home network, plain HTTP works for everything else, and with the [apps for Windows and Android](apps.md) also for the screen and notifications.
 
 ## Install
 

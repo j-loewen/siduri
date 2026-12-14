@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Siduri</title>
+    <link rel="icon" type="image/svg+xml" href="logo.svg" />
+    <link rel="stylesheet" href="connect.css" />
+  </head>
+  <body>
+    <main>
+      <header><img src="logo.svg" alt="" width="36" height="36" /><span>Siduri</span></header>
+
+      <section class="card" id="form-card" hidden>
+        <h1 data-text="title"></h1>
+        <p class="dimmed" data-text="intro"></p>
+        <form id="form" novalidate>
+          <div class="alert" id="error" role="alert" hidden></div>
+          <div class="field">
+            <label for="address" data-text="address"></label>
+            <p class="hint" id="address-hint" data-text="addressHint"></p>
+            <input id="address" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="address-hint" placeholder="http://192.168.1.5:8087" />
+          </div>
+          <button type="submit" class="primary" id="connect" data-text="connect"></button>
+          <button type="button" class="light" id="scan" data-text="scan" hidden></button>
+        </form>
+      </section>
+
+      <section class="card" id="failed-card" hidden>
+        <h1 data-text="failedTitle"></h1>
+        <p class="dimmed" id="failed-text"></p>
+        <div class="buttons">
+          <button type="button" class="primary" id="retry" data-text="retry"></button>
+          <button type="button" class="light" id="change" data-text="change"></button>
+        </div>
+      </section>
+    </main>
+    <script src="connect.js"></script>
+  </body>
+</html>

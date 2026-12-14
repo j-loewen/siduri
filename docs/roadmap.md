@@ -37,3 +37,11 @@
 - Push: RAPT "Custom" Brew Data Streams post to `/api/integrations/rapt` with the header `Authorization: Bearer <stream key>`; one URL and key for all devices, which are matched by `deviceId` and added on their first message. RAPT sends at most one message every 15 minutes per device, as an envelope with the readings in `data`. RAPT also signs each message with a secret it shows once; the app doesn't check that signature, because the scheme isn't documented.
 - No pull: RAPT offers no API for other apps (its only ready-made integration is Brewfather), so the target temperature is set in the RAPT app.
 - **First step:** capture a real payload and confirm the API. RAPT moved its devices to a new back end on 21/09/2026, and the public documentation doesn't describe the API or the custom stream's payload.
+
+## Phase 5 — Apps for Windows and Android ✅
+
+- Small apps that show the web app from your server: the address is entered or (Android) scanned as a QR code from Settings.
+- Windows (Tauri): no address bar, screen stays on and notifications work, also over plain HTTP.
+- Android (Kotlin): the same, plus brew-day alarms that ring while the phone is locked.
+- Attached to each GitHub release.
+- Possible later: macOS and Linux (the Windows app's framework covers both, but each needs its own work for plain HTTP), an Android app in the Play Store.

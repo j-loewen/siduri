@@ -33,7 +33,9 @@ packages/shared/     zod schemas + types: units, library, equipment, recipe docu
 packages/brewcalc/   pure brewing math (gravity, IBU, color, volumes, brew-day steps, corrections)
 packages/formats/    BeerXML 1.0 + BeerJSON 3.0 import/export (vendored BeerJSON schemas)
 packages/seed-data/  bundled ingredient library (generated JSON + water profiles)
-docs/                configuration, development, roadmap
+clients/             Windows app (desktop/, Tauri 2) and Android app (android/, Kotlin), outside the npm
+                     workspaces; connect/ is the local page both bundle
+docs/                configuration, development, apps, roadmap
 ```
 
 ## Rules that aren't obvious from the code
@@ -104,6 +106,14 @@ docs/                configuration, development, roadmap
   route. `/mcp` authenticates only by access token (`api_tokens`, managed in Settings), never by the
   session cookie. Never expose users, settings, device accounts or tokens (including device push
   tokens) as tools; `set_default_equipment` is the one narrow settings write, as in the REST route.
+- **Apps** (`clients/`, docs in `docs/development.md`): they show the web app from the server in a WebView.
+  `packages/shared/src/shell.ts` is the contract between web app and apps; it may **only grow**, because old
+  apps meet new servers and the other way round. Only `apps/web/src/lib/shell.ts` reads it. On Android the
+  app rings for brew-day alerts, so the page must not beep or notify there. `/api/health` must keep
+  `app: APP_ID` and the manifest the name "Siduri": the apps recognise a server by them.
+  `clients/connect/` copies the look of the sign-in page (`AuthPages.tsx`, theme in `main.tsx`): change both.
+  The address rules exist in Rust and Kotlin, both tested with `clients/address-cases.json`. Server pages get
+  no Tauri permissions. The Android package name and signing key can't change.
 - **Schema changes need a migration** (`db:generate`). Check the generated SQL.
 - **`better-sqlite3` is an alias** for `better-sqlite3-multiple-ciphers` (prebuilt binaries,
   optional encryption). Don't "fix" it. Don't add dependencies that need install scripts.

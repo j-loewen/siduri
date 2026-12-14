@@ -1,4 +1,4 @@
-import { DEFAULT_EQUIPMENT, WATER_AGENT_INFO, type AmountKind, type RecipeDoc, type WaterAgent } from '@brew/shared';
+import { DEFAULT_EQUIPMENT, WATER_AGENT_INFO, type AmountKind, type BrewDayState, type RecipeDoc, type WaterAgent } from '@brew/shared';
 import { extractToTarget, dilutionToTarget, points } from './gravity';
 import type { RecipeCalc } from './recipe';
 
@@ -53,6 +53,38 @@ export interface BrewDayStep {
   items: BrewDayItem[];
   measure?: BrewDayMeasure[];
   target?: { gravity?: number; volumeL?: number };
+}
+
+export interface BrewDayAlert {
+  key: string;
+  /** Server time (ms). 0 on a paused timer that is already past this point. */
+  dueAt: number;
+  step: BrewDayStep;
+  /** The addition that falls due; null when it is the end of the step's timer. */
+  item: BrewDayItem | null;
+}
+
+/**
+ * When additions fall due and timers run out, for every started timer. Ticked-off additions are
+ * left out, and so is what a paused timer hasn't reached: it has no time until it runs again.
+ */
+export function brewDayAlerts(steps: BrewDayStep[], state: Pick<BrewDayState, 'timers' | 'checked'>): BrewDayAlert[] {
+  const checked = new Set(state.checked);
+  const alerts: BrewDayAlert[] = [];
+  for (const step of steps) {
+    const timer = state.timers[step.id];
+    if (step.timerMin == null || !timer) continue;
+    const add = (key: string, minutesBeforeEnd: number, item: BrewDayItem | null) => {
+      const afterMs = (step.timerMin! - minutesBeforeEnd) * 60_000 - timer.elapsedMs;
+      if (timer.startedAt != null) alerts.push({ key, dueAt: timer.startedAt + afterMs, step, item });
+      else if (afterMs <= 0) alerts.push({ key, dueAt: 0, step, item });
+    };
+    for (const item of step.items) {
+      if (item.atMin != null && !checked.has(item.key)) add(`${step.id}:${item.key}`, item.atMin, item);
+    }
+    add(`${step.id}:end`, 0, null);
+  }
+  return alerts;
 }
 
 const DEFAULT_SPARGE_C = 76;
