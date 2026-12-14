@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_EQUIPMENT, newRecipeDoc, type RecipeDoc } from '@brew/shared';
-import { brewDaySteps, calculateRecipe, fermentationSchedule, gravityCorrection, measuredEfficiency } from '../src';
+import { brewDayAlerts, brewDaySteps, calculateRecipe, fermentationSchedule, gravityCorrection, measuredEfficiency } from '../src';
 
 function recipe(): RecipeDoc {
   return {
@@ -28,6 +28,43 @@ function recipe(): RecipeDoc {
     ],
   };
 }
+
+describe('brew day alerts', () => {
+  const doc = recipe();
+  const steps = brewDaySteps(doc, calculateRecipe(doc));
+  const min = 60_000;
+  const alerts = (timers: Parameters<typeof brewDayAlerts>[1]['timers'], checked: string[] = []) =>
+    brewDayAlerts(steps, { timers, checked }).map((a) => [a.key, a.dueAt]);
+
+  it('a running timer gives each addition and the end a time', () => {
+    const start = 1_000_000;
+    expect(alerts({ boil: { startedAt: start, elapsedMs: 0 } })).toEqual([
+      ['boil:add:sugar', start],
+      ['boil:add:h60', start],
+      ['boil:add:h10', start + 50 * min],
+      ['boil:end', start + 60 * min],
+    ]);
+  });
+
+  it('counts time from before a pause or correction, and leaves out ticked-off additions', () => {
+    const start = 5_000_000;
+    expect(alerts({ boil: { startedAt: start, elapsedMs: 20 * min } }, ['add:sugar', 'add:h60'])).toEqual([
+      ['boil:add:h10', start + 30 * min],
+      ['boil:end', start + 40 * min],
+    ]);
+  });
+
+  it('a paused timer has only what it already passed', () => {
+    expect(alerts({ boil: { startedAt: null, elapsedMs: 55 * min } }, ['add:sugar', 'add:h60'])).toEqual([['boil:add:h10', 0]]);
+  });
+
+  it('covers several timers at once, and nothing before one is started', () => {
+    expect(alerts({})).toEqual([]);
+    const keys = alerts({ 'mash:s1': { startedAt: 1, elapsedMs: 0 }, whirlpool: { startedAt: 1, elapsedMs: 0 } }).map(([k]) => k);
+    expect(keys).toContain('mash:s1:end');
+    expect(keys).toContain('whirlpool:end');
+  });
+});
 
 describe('brew day steps', () => {
   it('follows the recipe from weighing to pitching', () => {

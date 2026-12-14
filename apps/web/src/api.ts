@@ -1,4 +1,5 @@
 import { CSRF_HEADER, CSRF_HEADER_VALUE, TAB_HEADER, type ApiError as ApiErrorBody } from '@brew/shared';
+import { hasNative, postToApp } from './lib/shell';
 
 /**
  * Identifies this browser tab, so live updates about its own changes are not sent back to it.
@@ -69,6 +70,11 @@ export async function uploadFile<T>(path: string, file: Blob): Promise<T> {
 
 /** Download a file from the API (errors are thrown, not shown as a page). */
 export async function downloadFile(path: string, fallbackName: string): Promise<void> {
+  if (hasNative) {
+    // Android's WebView can't save blobs: the app fetches the file itself and reports errors.
+    postToApp({ type: 'download', path, name: fallbackName });
+    return;
+  }
   const res = await fetch(path, { credentials: 'same-origin' });
   if (!res.ok) {
     const err = (await res.json().catch(() => null)) as Partial<ApiErrorBody> | null;

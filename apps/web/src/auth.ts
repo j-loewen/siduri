@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type { AuthStatus, LoginInput, RegisterInput, UpdatePrefsInput, UserDto } from '@brew/shared';
 import { api, ApiError } from './api';
+import { postToApp } from './lib/shell';
 
 export const meKey = ['me'] as const;
 
@@ -48,6 +49,7 @@ export function useLogout() {
   return useMutation({
     mutationFn: () => api<void>('/api/auth/logout', 'POST'),
     onSuccess: () => {
+      postToApp({ type: 'clearAlarms' });
       qc.clear();
       qc.setQueryData(meKey, null);
     },

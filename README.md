@@ -30,7 +30,7 @@ Design recipes with live calculations, brew them step by step with timers on bre
 - 🔄 **BeerXML and BeerJSON** import and export: recipes from Brewfather, BeerSmith, Brewtarget and others
 - 💾 **Backup files**: download recipes, batches, inventory, equipment, your water profiles, library items and settings as one file, and import it on this or another server
 - ⚖️ **Your units**: metric or US for each kind of value, switchable in every field, and shown the way you'd say them ("3 oz", "11 lb 6 oz", "250 ml")
-- 📱 **Installable app** (PWA) for phone and desktop, with light and dark themes and live updates across devices
+- 📱 **Apps for [Windows and Android](docs/apps.md)**, also without HTTPS; on Android it rings on brew day while the phone is locked. Elsewhere it installs from the browser (PWA). Light and dark themes, and live updates across devices
 
 ## Screenshots
 
@@ -103,6 +103,7 @@ Full instructions: [Installation](docs/installation.md).
 | [Reverse proxy](docs/reverse-proxy.md) | HTTPS, Caddy, nginx, live updates |
 | [User guide](docs/user-guide.md) | Recipes, batches, inventory, water, library, settings |
 | [Brew day](docs/brew-day.md) | The brew-day mode step by step |
+| [Apps](docs/apps.md) | Siduri for Windows and Android: installing, connecting, brew-day alarms |
 | [Smart devices](docs/devices.md) | RAPT Pill, RAPT chambers, iSpindel, Tilt and others |
 | [Claude and AI assistants](docs/mcp.md) | Connecting Claude Code or Claude Desktop |
 | [Development](docs/development.md) | Local setup, project layout, releases |

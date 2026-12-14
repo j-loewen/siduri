@@ -6,7 +6,7 @@ The brew-day mode guides you through a batch, from weighing out to pitching the 
 
 1. Open a recipe and tap **Brew this**. Choose the equipment you brew on: the recipe is scaled to its batch size and efficiency. This creates a batch, which is a copy of the recipe. Changes to the batch don't touch the recipe.
 2. On the batch, tap **Start brew day**. It opens full screen:
-   - The screen stays on, as long as your browser supports it and the page is served over HTTPS or localhost.
+   - The screen stays on. In a browser this needs HTTPS or localhost; the [apps for Windows and Android](apps.md) do it without.
    - Allow notifications when asked, and tap the bell in the header to turn on sound.
 
 ## Steps
@@ -30,7 +30,7 @@ The steps come from the batch:
 
 Timers run on the server's clock. Locking the phone, reloading, or opening the brew day on a second device (a phone at the kettle and a tablet in the kitchen) shows the same time everywhere. Ticking an item or moving to another step on one device also updates the others.
 
-Alerts sound only while the brew day page is open; browsers don't let web pages run in the background. Even then, the timers stay correct, and missed additions are highlighted when you come back.
+In a browser, alerts sound only while the brew day page is open, because browsers don't let web pages run in the background. The [Android app](apps.md#brew-day-alarms-on-android) also rings while the phone is locked. Either way the timers stay correct, and missed additions are highlighted when you come back.
 
 ## After brew day
 

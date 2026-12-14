@@ -77,10 +77,12 @@ describe('batches', () => {
 describe('brew day', () => {
   it('runs timers on the server clock and finishes into fermentation', async () => {
     const { c, recipe } = await setup();
+    // Before creating the batch: its log entry has to be older than the brew day's.
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-11-28T08:00:00Z'));
     const batch = (await c.post('/api/batches', { recipeId: recipe.id })).json<BatchDto>();
     const act = (body: object) => c.post(`/api/batches/${batch.id}/brewday`, body).then((r) => r.json<BatchDto>());
 
-    vi.useFakeTimers({ toFake: ['Date'] });
     vi.setSystemTime(new Date('2026-11-28T09:00:00Z'));
     let b = await act({ type: 'start' });
     expect(b).toMatchObject({ status: 'brewing', brewDate: '2026-11-28' });

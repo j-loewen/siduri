@@ -19,3 +19,4 @@ export * from './tokens';
 export * from './app';
 export * from './backup';
 export * from './trash';
+export * from './shell';

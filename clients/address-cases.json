@@ -1,0 +1,19 @@
+[
+  { "input": "http://192.168.1.5:8087", "try": ["http://192.168.1.5:8087"] },
+  { "input": "  https://siduri.example.com/  ", "try": ["https://siduri.example.com"] },
+  { "input": "https://siduri.example.com/recipes/1?x=2#y", "try": ["https://siduri.example.com"] },
+  { "input": "192.168.1.5:8087", "try": ["https://192.168.1.5:8087", "http://192.168.1.5:8087"] },
+  { "input": "siduri.example.com", "try": ["https://siduri.example.com", "http://siduri.example.com"] },
+  { "input": "brewery/batches", "try": ["https://brewery", "http://brewery"] },
+  { "input": "HTTP://Brewery.LAN:80", "try": ["http://brewery.lan"] },
+  { "input": "https://brewery.lan:443", "try": ["https://brewery.lan"] },
+  { "input": "http://user:secret@brewery.lan:8087", "try": ["http://brewery.lan:8087"] },
+  { "input": "http://[fd00::5]:8087", "try": ["http://[fd00::5]:8087"] },
+  { "input": "", "try": null },
+  { "input": "my brewery", "try": null },
+  { "input": "ftp://brewery.lan", "try": null },
+  { "input": "javascript:alert(1)", "try": null },
+  { "input": "file:///C:/Windows", "try": null },
+  { "input": "http://", "try": null },
+  { "input": "brewery.lan:99999", "try": null }
+]

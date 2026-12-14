@@ -5,9 +5,11 @@ Siduri speaks plain HTTP on port 3000 inside the container (published as `SIDURI
 HTTPS is needed for:
 
 - secure session cookies (set automatically when `BASE_URL` starts with `https://`)
-- [installing the app](user-guide.md#install-as-an-app) on phones and desktops (except on `localhost`)
-- keeping the screen on during [brew day](brew-day.md) (browsers allow it only on HTTPS or `localhost`)
+- [installing Siduri from the browser](user-guide.md#install-as-an-app) (except on `localhost`)
+- keeping the screen on and showing notifications during [brew day](brew-day.md) in the browser (allowed only on HTTPS or `localhost`)
 - [RAPT pushing](devices.md#rapt-pill-temperature-controller-fermentation-chamber) readings to your server through its data stream
+
+The [apps for Windows and Android](apps.md) need no HTTPS for their own window, the screen and notifications.
 
 In `.env`:
 

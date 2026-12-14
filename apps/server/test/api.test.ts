@@ -23,6 +23,14 @@ async function signedIn() {
   return c;
 }
 
+describe('health', () => {
+  it('says which app this is, without signing in', async () => {
+    const res = await app.inject({ url: '/api/health' });
+    expect(res.statusCode).toBe(200);
+    expect(res.json()).toEqual({ ok: true, app: 'siduri' });
+  });
+});
+
 describe('accounts', () => {
   it('the first account is the admin; registration then closes', async () => {
     const c = client(app);
