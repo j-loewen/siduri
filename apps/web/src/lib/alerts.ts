@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { hasNative, postToApp, shell } from './shell';
 
 /**
  * Brew-day alerts: a beep (Web Audio, no sound file), vibration and a system notification.
@@ -57,8 +58,9 @@ export async function requestNotifications() {
 export function systemNotify(title: string, body: string, tag: string) {
   if (typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
   try {
-    // Through the service worker when there is one (required on Android).
-    if (navigator.serviceWorker?.controller) {
+    // Through the service worker when there is one (required on Android), except in the Windows
+    // app: its WebView shows notifications made directly by the page.
+    if (navigator.serviceWorker?.controller && shell?.platform !== 'windows') {
       void navigator.serviceWorker.ready.then((reg) => reg.showNotification(title, { body, tag, icon: '/icons/icon-192.png' }));
     } else {
       new Notification(title, { body, tag, icon: '/icons/icon-192.png' });
@@ -72,7 +74,16 @@ export function systemNotify(title: string, body: string, tag: string) {
 export function useWakeLock(active: boolean): boolean {
   const [held, setHeld] = useState(false);
   useEffect(() => {
-    if (!active || !('wakeLock' in navigator)) return;
+    if (!active) return;
+    if (hasNative) {
+      postToApp({ type: 'keepAwake', on: true });
+      setHeld(true);
+      return () => {
+        postToApp({ type: 'keepAwake', on: false });
+        setHeld(false);
+      };
+    }
+    if (!('wakeLock' in navigator)) return;
     let lock: WakeLockSentinel | null = null;
     let cancelled = false;
     const acquire = async () => {

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Long press on the app icon. Servers up to 1.1 have no "Change server" in their menu. -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutId="change_server"
+        android:shortcutShortLabel="@string/change_server">
+        <intent
+            android:action="io.github.jloewen.siduri.CHANGE_SERVER"
+            android:targetClass="io.github.jloewen.siduri.ConnectActivity"
+            android:targetPackage="io.github.jloewen.siduri" />
+    </shortcut>
+</shortcuts>

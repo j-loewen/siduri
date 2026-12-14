@@ -20,6 +20,7 @@ Everything about running, using and developing Siduri. For a quick overview, see
 
 - [User guide](user-guide.md): recipes, the ingredient library, batches, fermentation, inventory, equipment, water, import and export, settings
 - [Brew day](brew-day.md): the brew-day mode step by step
+- [Apps for Windows and Android](apps.md): installing, connecting to your server, brew-day alarms
 - [Smart devices](devices.md): RAPT Pill, RAPT temperature controllers and chambers, iSpindel, Tilt and others
 - [Claude and AI assistants](mcp.md): connecting Claude Code or Claude Desktop, and what they may do
 

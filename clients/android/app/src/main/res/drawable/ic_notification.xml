@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The glass from apps/web/public/favicon.svg in one colour: the system tints it. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <group android:translateX="-10" android:translateY="-10">
+        <path android:fillColor="#FFFFFF" android:pathData="M18,25h24l-2.2,27a4,4 0,0 1,-4 3.7H24.4a4,4 0,0 1,-4 -3.7z" />
+        <path android:strokeColor="#FFFFFF" android:strokeWidth="3.5" android:pathData="M42,27h4a5,5 0,0 1,5 5v6a5,5 0,0 1,-5 5h-5" />
+        <path android:fillColor="#FFFFFF" android:pathData="M16.5,22a6,6 0,0 1,5.7 -7.8,7.5 7.5,0 0,1 13.5,-1 6,6 0,0 1,8 6.3,4.6 4.6,0 0,1 -0.7,2.5z" />
+    </group>
+</vector>

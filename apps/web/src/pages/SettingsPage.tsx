@@ -6,6 +6,7 @@ import { api } from '../api';
 import { meKey, useMe, useUpdatePrefs } from '../auth';
 import { useEquipment, useSettings, useUpdateSettings } from '../data';
 import { LANGUAGE_NAMES } from '../i18n';
+import { AppsSection } from '../components/AppsSection';
 import { BackupSection } from '../components/BackupSection';
 import { McpConnections } from '../components/McpConnections';
 import { RecipeImagePicker } from '../components/RecipeImage';
@@ -96,6 +97,9 @@ export function SettingsPage() {
       </Section>
       <Section title={t('settings.backup.title')} description={t('settings.backup.description')}>
         <BackupSection />
+      </Section>
+      <Section title={t('settings.apps.title')} description={t('settings.apps.description')}>
+        <AppsSection />
       </Section>
       <Section title={t('settings.mcp.title')} description={t('settings.mcp.description')}>
         <McpConnections />

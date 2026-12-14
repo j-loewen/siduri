@@ -2,6 +2,19 @@
 
 What's in each version of Siduri. The Docker image of each version is `ghcr.io/j-loewen/siduri:<version>`; see [Installation](docs/installation.md) for updating.
 
+## 1.2.0 (not released yet)
+
+### Updating
+
+Nothing to do: pull the new image and restart.
+
+### Apps for Windows and Android
+
+- Siduri now has its own apps. On the first start you enter your server's address or, on Android, scan a QR code (Settings → Apps for phone and computer). See [Apps](docs/apps.md).
+- They work **without HTTPS** too: no address bar, the screen stays on during brew day, and notifications arrive.
+- On Android the phone **rings on brew day while it is locked**, when an addition is due or a timer runs out.
+- The apps also open servers of version 1.1 and older, without the alarms.
+
 ## 1.1.0 (2026-11-27)
 
 ### Updating

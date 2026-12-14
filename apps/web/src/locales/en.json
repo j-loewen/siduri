@@ -32,6 +32,7 @@
     "userMenu": "User menu",
     "signOut": "Sign out",
     "install": "Install app",
+    "changeServer": "Change server",
     "installIosTitle": "Install Siduri",
     "installIosText": "In Safari, tap the Share button, then “Add to Home Screen”.",
     "themeTooltip": "{{theme}} (click to change)",
@@ -669,6 +670,17 @@
       "imported": "Backup imported.",
       "addedSkipped": "{{added}} added, {{skipped}} already here"
     },
+    "apps": {
+      "title": "Apps for phone and computer",
+      "description": "The Siduri apps for Android and Windows show this server in their own window, also without HTTPS. On Android the app also rings on brew day while the phone is locked.",
+      "address": "Server address",
+      "addressHint": "The address your phone can reach this server at.",
+      "invalid": "Enter an address that starts with http:// or https://",
+      "localhost": "“{{host}}” only works on this computer. Enter the server's address in your network, e.g. http://192.168.1.5:8087.",
+      "qrLabel": "QR code of {{address}}",
+      "scan": "Scan the code in the Android app, or enter the address in either app.",
+      "download": "Download the apps"
+    },
     "mcp": {
       "title": "Claude & AI assistants",
       "description": "Let Claude (Claude Code or Claude Desktop) look up and work with your recipes, inventory, batches and library. Each connection gets its own access token; choose what it may do.",
@@ -920,6 +932,7 @@
     "alertsOff": "Tap to turn on sound and notifications",
     "enableAlerts": "Turn on alerts",
     "alertsHint": "Alerts sound when an addition is due or a timer runs out, while this page is open. Timers keep running on the server, so locking the phone or reloading doesn't lose them.",
+    "alertsHintApp": "Your phone rings when an addition is due or a timer runs out, also while it is locked. If you change a timer on another device, open the brew day here once so this phone learns the new time.",
     "introTitle": "Ready to brew?",
     "introText": "The brew day takes you step by step from weighing out to pitching. Every device opening this batch sees the same progress and timers.",
     "strikeTemp": "Strike water temperature",

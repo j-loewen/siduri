@@ -48,6 +48,7 @@ import {
 import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 import {
+  brewDayAlerts,
   brewDaySteps,
   calculateRecipe,
   gravityCorrection,
@@ -57,12 +58,13 @@ import {
   type BrewDayStep,
   type RecipeCalc,
 } from '@brew/brewcalc';
-import { DEFAULT_EQUIPMENT, timerElapsed, type BrewDayAction } from '@brew/shared';
+import { DEFAULT_EQUIPMENT, timerElapsed, type BrewDayAction, type ShellAlarm } from '@brew/shared';
 import { useMe } from '../auth';
 import { useBatch, useBrewDayAction, type LoadedBatch } from '../data';
 import { useLiveUpdates } from '../live';
 import { audioReady, beep, requestNotifications, systemNotify, unlockAudio, useNow, useWakeLock, vibrate } from '../lib/alerts';
 import { notifyError } from '../lib/notify';
+import { hasNative, postToApp, useNativeAlarms } from '../lib/shell';
 import { useMeasuredSaver, type MeasuredSaver } from '../lib/useMeasuredSaver';
 import { brewdayRoute } from '../router';
 import { UnitInput, useFormat } from '../units';
@@ -107,16 +109,19 @@ function BrewDay({ batch }: { batch: LoadedBatch }) {
   const started = Boolean(state.startedAt);
   const finished = Boolean(state.finishedAt);
   const wake = useWakeLock(started && !finished);
-  const [sound, setSound] = useState(audioReady());
+  const [pageSound, setSound] = useState(audioReady());
+  const nativeAlarms = useNativeAlarms();
+  const sound = pageSound || nativeAlarms;
   const desktop = useMediaQuery('(min-width: 62em)') ?? true;
   const [stepsOpen, setStepsOpen] = useState(false);
   const dispatch = (a: BrewDayAction) => act.mutate(a, { onError: notifyError });
 
   const index = Math.max(0, steps.findIndex((s) => s.id === state.stepId));
   const step = steps[index]!;
-  useStepAlerts(batch, steps, now, sound);
+  useStepAlerts(batch, steps, now, sound, nativeAlarms);
 
   const enableAlerts = () => {
+    postToApp({ type: 'enableAlarms' });
     unlockAudio();
     void requestNotifications();
     setSound(true);
@@ -549,7 +554,7 @@ function Intro({ batch, calc, onStart, pending }: { batch: LoadedBatch; calc: Re
           <BigFigure label={t('recipe.setup.boilTime')} value={`${batch.doc.boilTimeMin} min`} />
         </SimpleGrid>
         <Alert icon={<IconBell size={18} />} variant="light">
-          {t('brewday.alertsHint')}
+          {t(hasNative ? 'brewday.alertsHintApp' : 'brewday.alertsHint')}
         </Alert>
         <Button size="xl" leftSection={<IconPlayerPlay />} onClick={onStart} loading={pending}>
           {t('brewday.start')}
@@ -593,26 +598,39 @@ function Finished({ batch, onReopen }: { batch: LoadedBatch; onReopen: () => voi
 // ---- Alerts ---------------------------------------------------------------------------------------------------------
 
 /**
- * Sounds an alert when an addition falls due or a timer runs out, for every running timer (not
- * only the step on screen). What was already due when the page opened is shown, not sounded.
+ * Alerts when an addition falls due or a timer runs out, for every running timer (not only the
+ * step on screen). What was already due when the page opened is shown, not sounded.
+ *
+ * In the Android app the app itself rings, also while the phone is locked: the page hands it the
+ * times and then only shows its own message.
  */
-function useStepAlerts(batch: LoadedBatch, steps: BrewDayStep[], now: number, sound: boolean) {
+function useStepAlerts(batch: LoadedBatch, steps: BrewDayStep[], now: number, sound: boolean, nativeAlarms: boolean) {
   const { t } = useTranslation();
   const fired = useRef<Set<string> | null>(null);
   const amountText = useAmountText();
+  const alerts = useMemo(
+    () =>
+      batch.brewday.finishedAt
+        ? []
+        : brewDayAlerts(steps, batch.brewday).map(({ key, dueAt, step, item }) => ({
+            key,
+            dueAt,
+            title: item ? t('brewday.alert.add', { name: item.name }) : t('brewday.alert.timerDone', { step: stepTitle(t, step) }),
+            body: item ? `${amountText(item)} · ${stepTitle(t, step)}` : batch.name,
+          })),
+    [batch.brewday, batch.name, steps, t, amountText],
+  );
+
+  // Every fetch measures the clock offset anew, a little differently: whole seconds are enough.
+  const offset = Math.round(batch.clockOffset / 1000) * 1000;
+  // The list is rebuilt on every render of the parent; only send it when it says something new.
+  const list = JSON.stringify(alerts.map(({ dueAt, ...a }) => ({ ...a, at: dueAt - offset })));
   useEffect(() => {
-    const checked = new Set(batch.brewday.checked);
-    const due: { key: string; title: string; body: string }[] = [];
-    for (const step of steps) {
-      const timer = batch.brewday.timers[step.id];
-      if (step.timerMin == null || !timer) continue;
-      const remaining = step.timerMin * 60_000 - timerElapsed(timer, now);
-      for (const item of step.items) {
-        if (item.atMin == null || checked.has(item.key)) continue;
-        if (remaining <= item.atMin * 60_000) due.push({ key: `${step.id}:${item.key}`, title: t('brewday.alert.add', { name: item.name }), body: `${amountText(item)} · ${stepTitle(t, step)}` });
-      }
-      if (remaining <= 0) due.push({ key: `${step.id}:end`, title: t('brewday.alert.timerDone', { step: stepTitle(t, step) }), body: batch.name });
-    }
+    if (hasNative) postToApp({ type: 'alarms', batchId: batch.id, alarms: JSON.parse(list) as ShellAlarm[] });
+  }, [batch.id, list]);
+
+  useEffect(() => {
+    const due = alerts.filter((a) => a.dueAt <= now);
     if (!fired.current) {
       fired.current = new Set(due.map((d) => d.key));
       return;
@@ -620,10 +638,11 @@ function useStepAlerts(batch: LoadedBatch, steps: BrewDayStep[], now: number, so
     for (const d of due) {
       if (fired.current.has(d.key)) continue;
       fired.current.add(d.key);
+      notifications.show({ title: d.title, message: d.body, color: 'orange', autoClose: 15_000 });
+      if (nativeAlarms) continue;
       if (sound) beep();
       vibrate();
-      notifications.show({ title: d.title, message: d.body, color: 'orange', autoClose: 15_000 });
       systemNotify(d.title, d.body, d.key);
     }
-  }, [now, batch.brewday, batch.name, steps, sound, t, amountText]);
+  }, [now, alerts, sound, nativeAlarms]);
 }

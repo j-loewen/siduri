@@ -163,12 +163,14 @@ Changes made on another device or by someone else show up right away, without re
 
 ## Install as an app
 
-Siduri can be installed as an app on phones and desktops, with its own icon and window:
+**Windows and Android:** use the [Siduri apps](apps.md). They also work without HTTPS, and on Android the phone rings on brew day while it is locked.
 
-- **Chrome, Edge (desktop and Android):** the install icon in the address bar, or **Install app** in the menu.
+**Other devices:** the browser can install Siduri, with its own icon and window:
+
+- **Chrome, Edge:** the install icon in the address bar, or **Install app** in the menu.
 - **Safari (iPhone, iPad):** **Share → Add to Home Screen**.
 
-This needs HTTPS (except on `localhost`): see [Reverse proxy and HTTPS](reverse-proxy.md).
+Installing from the browser needs HTTPS (except on `localhost`): see [Reverse proxy and HTTPS](reverse-proxy.md).
 
 ## Settings
 
@@ -180,4 +182,5 @@ This needs HTTPS (except on `localhost`): see [Reverse proxy and HTTPS](reverse-
 | **Trash** | How long deleted things stay in the trash: see [Trash](#trash). |
 | **Backup** | Download the brewery's data as one file (you choose what goes in) and import such files: see [Backup files](backups.md#backup-files-from-the-settings). |
 | **Claude & AI assistants** | Connections for Claude Code or Claude Desktop: see [Claude and AI assistants](mcp.md). |
+| **Apps for phone and computer** | The server's address as a QR code for the Android app, and the download: see [Apps](apps.md). |
 | **Account** | Your display name and password. |

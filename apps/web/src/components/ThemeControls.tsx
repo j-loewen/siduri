@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import type { Theme } from '@brew/shared';
 import { useMe, useUpdatePrefs } from '../auth';
 import { resolveLanguage } from '../i18n';
+import { postToApp } from '../lib/shell';
 
 const toScheme = (theme: Theme): MantineColorScheme => (theme === 'system' ? 'auto' : theme);
 
@@ -27,7 +28,9 @@ export function PrefsSync() {
   const computed = useComputedColorScheme('light');
   useEffect(() => {
     const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-    if (meta) meta.content = computed === 'dark' ? '#1c1b19' : '#f6f4f0';
+    const color = computed === 'dark' ? '#1c1b19' : '#f6f4f0';
+    if (meta) meta.content = color;
+    postToApp({ type: 'theme', dark: computed === 'dark', color });
   }, [computed]);
   return null;
 }
