@@ -78,7 +78,7 @@ jobs:
           docs="https://github.com/$GITHUB_REPOSITORY/blob/$TAG"
           prerelease=()
           [[ "$version" == *-* ]] && prerelease=(--prerelease)
-          apps="Windows (\`siduri-$version-setup.exe\`)"
+          apps="Windows (\`siduri-$version.msi\`, or \`siduri-$version-windows.zip\` without an installer)"
           [[ -f "apps/siduri-$version.apk" ]] && apps+=" and Android (\`siduri-$version.apk\`)"
           notes="Docker image: \`$image:$version\` (linux/amd64, linux/arm64). See the [Changelog]($docs/CHANGELOG.md) for what changed and what to do when updating, and [Installation]($docs/docs/installation.md) for how to update.
 

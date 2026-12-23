@@ -113,8 +113,10 @@ cd clients/desktop
 npm ci
 npm run dev        # opens the app
 npm test
-npm run build      # installer in src-tauri/target/release/bundle/nsis
+npm run build      # Siduri.exe in src-tauri/target/release, installer in bundle/msi there
 ```
+
+A release has the installer (MSI, built with WiX, which Tauri downloads) and a ZIP with `Siduri.exe` and the license, which `clients.yml` packs. Tauri's own installer template needs administrator rights, so `src-tauri/installer` has one that installs for the current user, and the pictures of its pages. Compare it with Tauri's when updating Tauri. Never change `upgradeCode` in `tauri.conf.json`: Windows recognises an installed Siduri by it, and with another one an update would install a second copy.
 
 WebView2 counts a plain HTTP server as secure because the app passes `--unsafely-treat-insecure-origin-as-secure` with exactly that address. Microsoft doesn't document this, so check it when updating Tauri: in the app's developer tools, `isSecureContext` must be `true` over plain HTTP.
 

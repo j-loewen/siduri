@@ -93,10 +93,17 @@ jobs:
           workspaces: clients/desktop/src-tauri
       - run: npm ci
       - run: cargo test --locked --manifest-path src-tauri/Cargo.toml
-      - run: npx tauri build --config "{\"version\":\"$VERSION\"}" -- --locked
-      - run: mv src-tauri/target/release/bundle/nsis/*-setup.exe "siduri-$VERSION-setup.exe"
+      # Windows Installer versions are numbers only: 1.3.0-beta.1 becomes 1.3.0 there.
+      - run: npx tauri build --config "{\"version\":\"$VERSION\",\"bundle\":{\"windows\":{\"wix\":{\"version\":\"${VERSION%%-*}\"}}}}" -- --locked
+      - run: mv src-tauri/target/release/bundle/msi/*.msi "siduri-$VERSION.msi"
+      # The same program without an installer.
+      - name: ZIP
+        shell: pwsh
+        run: Compress-Archive -Path src-tauri/target/release/Siduri.exe, ../../LICENSE -DestinationPath "siduri-$env:VERSION-windows.zip"
       - uses: actions/upload-artifact@v7
         with:
           name: siduri-app-windows
-          path: clients/desktop/siduri-${{ env.VERSION }}-setup.exe
+          path: |
+            clients/desktop/siduri-${{ env.VERSION }}.msi
+            clients/desktop/siduri-${{ env.VERSION }}-windows.zip
           if-no-files-found: error
