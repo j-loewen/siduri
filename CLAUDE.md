@@ -113,7 +113,7 @@ docs/                configuration, development, apps, roadmap
   `app: APP_ID` and the manifest the name "Siduri": the apps recognise a server by them.
   `clients/connect/` copies the look of the sign-in page (`AuthPages.tsx`, theme in `main.tsx`): change both.
   The address rules exist in Rust and Kotlin, both tested with `clients/address-cases.json`. Server pages get
-  no Tauri permissions. The Android package name and signing key can't change.
+  no Tauri permissions. The Android package name and signing key and the Windows installer's `upgradeCode` can't change.
 - **Schema changes need a migration** (`db:generate`). Check the generated SQL.
 - **`better-sqlite3` is an alias** for `better-sqlite3-multiple-ciphers` (prebuilt binaries,
   optional encryption). Don't "fix" it. Don't add dependencies that need install scripts.

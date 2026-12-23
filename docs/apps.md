@@ -19,10 +19,16 @@ Download the files from the [latest release](https://github.com/j-loewen/siduri/
 
 ### Windows
 
-1. Run `siduri-<version>-setup.exe`. It installs for your Windows account and needs no administrator rights.
-2. The installer isn't signed, so Windows may show "Windows protected your PC". Choose **More info**, then **Run anyway**.
+There are two downloads with the same app:
 
-Requires Windows 10 or 11.
+- **Installer**, `siduri-<version>.msi`: open it and follow the steps. It installs for your Windows account, with a Start menu entry and a desktop shortcut, and needs no administrator rights.
+- **ZIP**, `siduri-<version>-windows.zip`: needs no installation. Extract it to a folder you keep, then start `Siduri.exe`.
+
+Neither is signed, so Windows may show "Windows protected your PC". Choose **More info**, then **Run anyway**.
+
+Requires Windows 10 or 11, 64-bit, and Microsoft's WebView2 Runtime. Windows 11 includes it, and most Windows 10 computers have it. The installer adds it if it is missing; for the ZIP, get it from [Microsoft](https://developer.microsoft.com/microsoft-edge/webview2/).
+
+Both keep the server's address and your sign-in in your Windows account, not in the app's folder.
 
 ### Android
 
@@ -36,7 +42,7 @@ Requires Android 8 or later.
 
 ### Checking the download
 
-`SHA256SUMS` in the release lists the checksums. On Windows, compare with `Get-FileHash siduri-<version>-setup.exe`.
+`SHA256SUMS` in the release lists the checksums. On Windows, compare with `Get-FileHash siduri-<version>.msi`.
 
 ## Connect to your server
 
@@ -75,4 +81,4 @@ If it doesn't ring, check in Android's settings for Siduri that notifications ar
 
 ## Updating the apps
 
-The apps don't update themselves, and rarely need to. Download the new version and install it over the old one; the server and your sign-in are kept.
+The apps don't update themselves, and rarely need to. Download the new version and install it over the old one; for the ZIP, close Siduri and replace `Siduri.exe`. The server and your sign-in are kept.
