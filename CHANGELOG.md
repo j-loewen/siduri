@@ -2,7 +2,7 @@
 
 What's in each version of Siduri. The Docker image of each version is `ghcr.io/j-loewen/siduri:<version>`; see [Installation](docs/installation.md) for updating.
 
-## 1.2.1 (not released yet)
+## 1.2.1 (2026-12-22)
 
 ### Updating
 
